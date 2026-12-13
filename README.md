@@ -14,3 +14,11 @@ Follow [AttoLang organization governance](https://github.com/atto-lang/.github/b
 - `.atto.mcp.toml`: draft interface inventory, not a canonical installer contract.
 
 Run `cargo test --workspace --locked`. Do not publish, register or replace the existing launcher command until the real implementation has been extracted and qualified.
+
+## CLI contract
+
+Intended command: `atto check FILE [FILE ...]` through the existing launcher; the independent Rust component is an extraction boundary, not a replacement today. The [check verdict contract](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/check-verdict-v1.md) distinguishes accepted (0), recognized source rejection (1), and no verdict (2); missing/unsupported/abnormal compiler evidence must not count as a source rejection or success. A nonempty file batch uses the maximum under Accepted < Rejected < NoVerdict; empty input is invalid. Direct JS/Forge restricted JSONL evidence does not establish full language checking or launcher adapter qualification. Standalone help/version are scaffold-only; other flags must be inventoried from actual implementations.
+
+### Specification and qualification
+
+Candidate v1 sources: [commands](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/commands-v1.md), [dispatch](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/dispatch-v1.md), [manifest/distribution](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/cli-manifest-v1.md), [Rust repository layout](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/repository-layout-v1.md), [conformance](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/conformance-v1.md). These are contract requirements, not release evidence. A CLI component owns its parser; generic launcher forwarding preserves native arguments and structured stdout. Managed installation requires a reviewed exact-version catalog, verified artifacts and qualified direct/launcher operation tests; layout/help alone is not qualification. Record unsupported and not-executed cases explicitly.
