@@ -1,0 +1,6 @@
+# Draft inventory only; not an executable MCP registration.
+schema_version = "1"
+status = "unimplemented"
+
+[mcp]
+name = "atto-check"
